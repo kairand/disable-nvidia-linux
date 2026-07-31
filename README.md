@@ -68,7 +68,7 @@ For Debian, Ubuntu (and derivatives):
 ```
 sudo /usr/share/doc/acpi-call-dkms/examples/turn_off_gpu.sh
 ```
-A text output will be generated. Find the line that has the expression "works!" and copy the address, beginning with "\_". For my laptop, it was "\_SB.PCI0.PEG0.PEGP._OFF".
+A text output will be generated. Find the line that has the expression "works!" and copy the address, beginning with `\_`. For my laptop, it was `\_SB.PCI0.PEG0.PEGP._OFF`.
 
 ### 5. Blacklist nouveau
 
@@ -97,6 +97,8 @@ Replace `\_SB.PCI0.PEG0.PEGP._OFF` by the expression you found on item 4.
 The following commands are related to the GPU busses you found on item 2. Please replace and run for each, as shown below:
 ```
 echo 'w /sys/bus/pci/devices/0000:01:00.0/remove - - - - 1' | sudo tee -a /etc/tmpfiles.d/remove_gpu_from_lspci.conf
+```
+```
 echo 'w /sys/bus/pci/devices/0000:01:00.1/remove - - - - 1' | sudo tee -a /etc/tmpfiles.d/remove_gpu_from_lspci.conf
 ```
 
