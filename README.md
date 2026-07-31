@@ -1,8 +1,8 @@
 # Disable Nvidia on Linux
 
 - Written by: KairanD.
-- Version: 1.0.
-- Date: 2026/07/17.
+- Version: 1.1.0.
+- Date: 2026/07/31.
 - License: CC BY-SA 4.0. You may share and adapt the content with attribution, and derivative works must be released under the same license.
 
 This is a very simplied Linux guide showing how to disable an Nvidia dedicated graphics card on a laptop. Available for Arch Linux (and derivatives) and Debian and Ubuntu (and derivatives).
@@ -39,7 +39,7 @@ Reboot your computer.
 
 Run the command below and identify the numerical busses related to the Nvidia GPU:
 ```
-`lspci | grep NVIDIA`
+lspci | grep NVIDIA
 ```
 For example, 01:00.0 identifies the graphics chip and 01:00.1 identifies the graphic chip's audio interface on my laptop.
 
@@ -47,11 +47,11 @@ For example, 01:00.0 identifies the graphics chip and 01:00.1 identifies the gra
 
 For Arch Linux (and derivatives):
 ```
-sudo pacman -S acpi_call-dkms
+sudo pacman -S acpi_call-dkms linux-headers linux-lts-headers
 ```
 For Debian, Ubuntu (and derivatives):
 ```
-sudo apt install acpi-call-dkms
+sudo apt install acpi-call-dkms linux-headers-amd64
 ```
 After installing, let's load the kernel module:
 ```
@@ -68,7 +68,7 @@ For Debian, Ubuntu (and derivatives):
 ```
 sudo /usr/share/doc/acpi-call-dkms/examples/turn_off_gpu.sh
 ```
-A text output will be generated. Find the line that has the expression "works!" and copy the address, beginning with \.
+A text output will be generated. Find the line that has the expression "works!" and copy the address, beginning with "\_". For my laptop, it was "\_SB.PCI0.PEG0.PEGP._OFF".
 
 ### 5. Blacklist nouveau
 
@@ -81,7 +81,7 @@ echo 'blacklist nouveau' | sudo tee -a /etc/modprobe.d/blacklist.conf
 
 Now, to load ACPI call when the system boots:
 ```
-echo 'acpi_call' | sudo tee -a /etc/modules
+echo 'acpi_call' | sudo tee -a /etc/modules-load.d/acpi_call.conf
 ```
 
 ### 7. Turn off GPU
