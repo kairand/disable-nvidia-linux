@@ -1,8 +1,8 @@
 # Disable Nvidia on Linux
 
 - Written by: KairanD.
-- Version: 1.1.0.
-- Date: 2026/07/31.
+- Version: 1.2.0.
+- Date: 2026/08/08.
 - License: CC BY-SA 4.0. You may share and adapt the content with attribution, and derivative works must be released under the same license.
 
 This is a very simplied Linux guide showing how to disable an Nvidia dedicated graphics card on a laptop. Available for Arch Linux (and derivatives) and Debian and Ubuntu (and derivatives).
@@ -18,6 +18,26 @@ Problems with Nvidia drivers are unfortunately common on Linux. If you have an o
 This guide is specially useful for laptops with Kepler (GT and GTX 700 series) or older GPUs, which are very problematic and are compatible only with very outdated proprietary drivers. However, it may also help if your computer has a Maxwell (GT and GTX 800 series) or Pascal (GT or GTX 1000 series) graphics chip, since the official support has ended recently.
 
 If you follow this guide, your Nvidia graphics chip will be permanently turned off, unless you undo the changes. As a result, if your computer has video outputs (VGA, HDMI, Display Port, etc.) connected directly to the Nvidia GPU, they will stop working.
+
+## Alternative
+
+If you have an older laptop (such as my Asus S46CB, that has a GT 740M), bumblebee (with bbwitch) may still be the most practical way to turn the card off. To try it, for Arch Linux (and derivatives):
+```
+sudo pacman -S bumblebee primus bbswitch-dkms linux-headers linux-lts-headers
+```
+Then add your user to the bumblebee group:
+```
+sudo gpasswd -a $USER bumblebee
+```
+Enable the service and reboot your system:
+```
+sudo systemctl enable bumblebeed.service
+```
+For Debian:
+```
+sudo apt install bumblebee primus linux-headers-amd64
+```
+Bumblebee is generally not a good option for modern laptops.
 
 ## Guide
 
